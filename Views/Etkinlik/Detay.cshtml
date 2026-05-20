@@ -1,0 +1,164 @@
+@model Etkinlik
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Etkinlik")">Etkinlikler</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Baslik</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h1 class="card-title display-5">@Model.Baslik</h1>
+                        <span class="badge bg-info fs-6">@Model.Kategori</span>
+                    </div>
+
+                    <div class="alert alert-light border" role="alert">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <i class="bi bi-calendar-check text-primary"></i>
+                                <strong>Başlangıç:</strong><br>
+                                <span class="ms-4">@Model.BaslangicTarihi.ToString("dd MMMM yyyy, dddd", new System.Globalization.CultureInfo("tr-TR"))</span><br>
+                                <span class="ms-4">Saat: @Model.BaslangicTarihi.ToString("HH:mm")</span>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <i class="bi bi-calendar-x text-danger"></i>
+                                <strong>Bitiş:</strong><br>
+                                <span class="ms-4">@Model.BitisTarihi.ToString("dd MMMM yyyy, dddd", new System.Globalization.CultureInfo("tr-TR"))</span><br>
+                                <span class="ms-4">Saat: @Model.BitisTarihi.ToString("HH:mm")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4 mb-3">Etkinlik Hakkında</h4>
+                    <p class="lead">@Model.Aciklama</p>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="bi bi-geo-alt-fill text-danger"></i> Konum</h5>
+                            <p class="ms-4">@Model.Konum</p>
+                        </div>
+
+                        @if (Model.Fiyat.HasValue)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="bi bi-tag-fill text-success"></i> Fiyat</h5>
+                                <p class="ms-4">
+                                    @if (Model.Fiyat == 0)
+                                    {
+                                        <span class="badge bg-success fs-6">Ücretsiz</span>
+                                    }
+                                    else
+                                    {
+                                        <strong class="text-success fs-5">@Model.Fiyat.Value.ToString("N2") ₺</strong>
+                                    }
+                                </p>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(Model.IletisimTelefon))
+                        {
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="bi bi-telephone-fill text-primary"></i> İletişim</h5>
+                                <p class="ms-4">
+                                    <a href="tel:@Model.IletisimTelefon">@Model.IletisimTelefon</a>
+                                </p>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(Model.WebSitesi))
+                        {
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="bi bi-globe text-info"></i> Web Sitesi</h5>
+                                <p class="ms-4">
+                                    <a href="@Model.WebSitesi" target="_blank" rel="noopener noreferrer">
+                                        Detaylı Bilgi <i class="bi bi-box-arrow-up-right"></i>
+                                    </a>
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4 sticky-top" style="top: 20px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Hızlı Bilgiler</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <strong>Süre:</strong><br>
+                            @{
+                                var sure = Model.BitisTarihi - Model.BaslangicTarihi;
+                                if (sure.Days > 0)
+                                {
+                                    <span>@sure.Days gün @sure.Hours saat</span>
+                                }
+                                else
+                                {
+                                    <span>@sure.Hours saat @sure.Minutes dakika</span>
+                                }
+                            }
+                        </li>
+                        <li class="mb-3">
+                            <strong>Kategori:</strong><br>
+                            <span class="badge bg-info">@Model.Kategori</span>
+                        </li>
+                        @if (Model.BaslangicTarihi > DateTime.Now)
+                        {
+                            <li class="mb-3">
+                                <strong>Kalan Süre:</strong><br>
+                                @{
+                                    var kalanSure = Model.BaslangicTarihi - DateTime.Now;
+                                    if (kalanSure.Days > 0)
+                                    {
+                                        <span class="text-warning">@kalanSure.Days gün</span>
+                                    }
+                                    else if (kalanSure.Hours > 0)
+                                    {
+                                        <span class="text-warning">@kalanSure.Hours saat</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning">Yakında başlıyor!</span>
+                                    }
+                                }
+                            </li>
+                        }
+                        else if (Model.BitisTarihi > DateTime.Now)
+                        {
+                            <li class="mb-3">
+                                <span class="badge bg-success">Şu anda devam ediyor!</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="@Url.Action("Index", "Etkinlik")" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left"></i> Tüm Etkinlikler
+                        </a>
+                        @if (!string.IsNullOrWhiteSpace(Model.IletisimTelefon))
+                        {
+                            <a href="tel:@Model.IletisimTelefon" class="btn btn-success">
+                                <i class="bi bi-telephone"></i> Hemen Ara
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

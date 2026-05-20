@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row align-items-center py-5">
+        <div class="col-lg-6">
+            <h1 class="display-3 fw-bold mb-4">Tekirdağ Etkinlik Rehberi</h1>
+            <p class="lead mb-4">
+                Tekirdağ'daki tüm etkinlikleri keşfedin! Festivaller, konserler, tiyatro gösterileri, 
+                spor etkinlikleri ve daha fazlası için tek adres.
+            </p>
+            <div class="d-grid gap-2 d-md-flex">
+                <a href="@Url.Action("Index", "Etkinlik")" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-calendar-event"></i> Etkinlikleri Keşfet
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6 text-center">
+            <i class="bi bi-calendar-check display-1 text-primary"></i>
+        </div>
+    </div>
+
+    <!-- Özellikler -->
+    <div class="row py-5">
+        <div class="col-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Neden Tekirdağ Etkinlik Rehberi?</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-funnel-fill text-primary display-4 mb-3"></i>
+                    <h4 class="card-title">Akıllı Filtreleme</h4>
+                    <p class="card-text">
+                        Tarih, kategori ve konum bazlı filtreleme ile aradığınız etkinliği kolayca bulun.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-clock-history text-success display-4 mb-3"></i>
+                    <h4 class="card-title">Güncel İçerik</h4>
+                    <p class="card-text">
+                        Tekirdağ'daki tüm güncel etkinlikler anlık olarak güncellenir.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-info-circle-fill text-info display-4 mb-3"></i>
+                    <h4 class="card-title">Detaylı Bilgi</h4>
+                    <p class="card-text">
+                        Her etkinlik için konum, fiyat, iletişim bilgileri ve daha fazlası.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategoriler -->
+    <div class="row py-5 bg-light rounded">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-6 fw-bold">Popüler Kategoriler</h2>
+        </div>
+        
+        <div class="col-6 col-md-3 mb-3 text-center">
+            <a href="@Url.Action("Index", "Etkinlik", new { kategori = "Festival" })" class="text-decoration-none">
+                <div class="p-3">
+                    <i class="bi bi-music-note-beamed display-4 text-primary"></i>
+                    <h5 class="mt-2">Festival</h5>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3 text-center">
+            <a href="@Url.Action("Index", "Etkinlik", new { kategori = "Kültür" })" class="text-decoration-none">
+                <div class="p-3">
+                    <i class="bi bi-book display-4 text-success"></i>
+                    <h5 class="mt-2">Kültür</h5>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3 text-center">
+            <a href="@Url.Action("Index", "Etkinlik", new { kategori = "Spor" })" class="text-decoration-none">
+                <div class="p-3">
+                    <i class="bi bi-trophy display-4 text-warning"></i>
+                    <h5 class="mt-2">Spor</h5>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3 mb-3 text-center">
+            <a href="@Url.Action("Index", "Etkinlik", new { kategori = "Müzik" })" class="text-decoration-none">
+                <div class="p-3">
+                    <i class="bi bi-headphones display-4 text-danger"></i>
+                    <h5 class="mt-2">Müzik</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

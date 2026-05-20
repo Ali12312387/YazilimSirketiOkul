@@ -1,0 +1,233 @@
+@{
+    ViewData["Title"] = "Portfolyo";
+}
+
+<div class="container mt-5">
+    <!-- Header Banner -->
+    <div class="text-center py-5 mb-5 rounded-4 shadow-lg portfolio-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content position-relative text-white z-3">
+            <h1 class="display-3 fw-bold tracking-tight mb-3">
+                <i class="bi bi-briefcase-fill animate-pulse text-warning"></i> Geliştirdiğim Projeler
+            </h1>
+            <p class="lead fs-4 opacity-90 mx-auto" style="max-width: 700px;">
+                Masaüstü ve web teknolojileriyle geliştirdiğim, kaynak kodlarına doğrudan erişebileceğiniz 5 ana projem.
+            </p>
+        </div>
+    </div>
+
+    <!-- Projects Grid (Sadece bu 5 Proje, Fotoğrafsız, Şık Kart Tasarımı) -->
+    <div class="row g-4 justify-content-center">
+        <!-- Project 1: Spor ve Fitness -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-lg project-card transition-all">
+                <div class="project-header" style="background: linear-gradient(135deg, #ff6b6b, #ff8e53);">
+                    <div class="project-icon">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4 d-flex flex-column text-center">
+                    <h3 class="card-title fw-bold mb-2">Spor ve Fitness</h3>
+                    <span class="badge mb-3 py-2 px-3 bg-danger-subtle text-danger rounded-pill align-self-center fw-semibold">Mobil & Web Uyumlu</span>
+                    <p class="card-text text-muted flex-grow-1">
+                        Antrenman programları oluşturma, kalori takibi, günlük su tüketimi ve fitness hedeflerini izlemek için geliştirilmiş kişisel spor asistanı uygulaması.
+                    </p>
+                    <div class="mt-4 pt-3 border-top border-light-subtle">
+                        <a href="https://github.com/Ali12312387/spor-ve-fitness" target="_blank" class="btn btn-danger w-100 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-grow">
+                            <i class="bi bi-github"></i> Projeyi Aç
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2: Müşteri İlişkileri ve Yönetimi (CRM) -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-lg project-card transition-all">
+                <div class="project-header" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="project-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4 d-flex flex-column text-center">
+                    <h3 class="card-title fw-bold mb-2">Müşteri İlişkileri (CRM)</h3>
+                    <span class="badge mb-3 py-2 px-3 bg-primary-subtle text-primary rounded-pill align-self-center fw-semibold">Kurumsal Çözüm</span>
+                    <p class="card-text text-muted flex-grow-1">
+                        Müşteri görüşmeleri, satış fırsatları, teklif süreçleri ve performans analizlerini tek ekrandan yöneten, gelişmiş rol yetkilendirmeli müşteri ilişkileri yönetim sistemi.
+                    </p>
+                    <div class="mt-4 pt-3 border-top border-light-subtle">
+                        <a href="https://github.com/Ali12312387/musteri-iliskileri-ve-yonetimi" target="_blank" class="btn btn-primary w-100 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-grow">
+                            <i class="bi bi-github"></i> Projeyi Aç
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3: Flashcard -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-lg project-card transition-all">
+                <div class="project-header" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                    <div class="project-icon">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4 d-flex flex-column text-center">
+                    <h3 class="card-title fw-bold mb-2">Flashcard Uygulaması</h3>
+                    <span class="badge mb-3 py-2 px-3 bg-purple-subtle text-purple rounded-pill align-self-center fw-semibold">Eğitim & Öğrenim</span>
+                    <p class="card-text text-muted flex-grow-1">
+                        Dil öğrenimi, ders çalışma ve ezberleme teknikleri için aralıklı tekrar (spaced repetition) algoritmasıyla çalışan, özelleştirilebilir interaktif bilgi kartları uygulaması.
+                    </p>
+                    <div class="mt-4 pt-3 border-top border-light-subtle">
+                        <a href="https://github.com/Ali12312387/flashcard" target="_blank" class="btn btn-purple w-100 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-grow">
+                            <i class="bi bi-github"></i> Projeyi Aç
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4: Takvim -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-lg project-card transition-all">
+                <div class="project-header" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                    <div class="project-icon">
+                        <i class="bi bi-calendar3"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4 d-flex flex-column text-center">
+                    <h3 class="card-title fw-bold mb-2">Akıllı Takvim & Ajanda</h3>
+                    <span class="badge mb-3 py-2 px-3 bg-success-subtle text-success rounded-pill align-self-center fw-semibold">Organizasyon</span>
+                    <p class="card-text text-muted flex-grow-1">
+                        Günlük, haftalık ve aylık etkinlik planlama, sürükle-bırak desteği, anlık bildirimler ve ekip koordinasyonu sağlayan gelişmiş ajanda ve randevu yönetim sistemi.
+                    </p>
+                    <div class="mt-4 pt-3 border-top border-light-subtle">
+                        <a href="https://github.com/Ali12312387/YazilimSirketiOkul" target="_blank" class="btn btn-success w-100 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-grow">
+                            <i class="bi bi-github"></i> Projeyi Aç
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 5: Envanter Yönetimi -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-lg project-card transition-all">
+                <div class="project-header" style="background: linear-gradient(135deg, #f83600, #f9d423);">
+                    <div class="project-icon">
+                        <i class="bi bi-box-seam-fill"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4 d-flex flex-column text-center">
+                    <h3 class="card-title fw-bold mb-2">Envanter & Stok Yönetimi</h3>
+                    <span class="badge mb-3 py-2 px-3 bg-warning-subtle text-warning-emphasis rounded-pill align-self-center fw-semibold">Operasyonel</span>
+                    <p class="card-text text-muted flex-grow-1">
+                        Ürün giriş-çıkış takibi, barkod tarama desteği, otomatik kritik stok seviyesi uyarıları ve detaylı kar-zarar raporları sunan depo ve envanter yönetim yazılımı.
+                    </p>
+                    <div class="mt-4 pt-3 border-top border-light-subtle">
+                        <a href="https://github.com/Ali12312387/envanter-yonetimi" target="_blank" class="btn btn-warning w-100 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-grow">
+                            <i class="bi bi-github"></i> Projeyi Aç
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Premium Hero Area styling */
+    .portfolio-hero {
+        position: relative;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        overflow: hidden;
+        min-height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+                          radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 45%);
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Cards styling & animations */
+    .project-card {
+        border-radius: 1.25rem;
+        overflow: hidden;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .project-header {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .project-icon {
+        font-size: 3.5rem;
+        color: rgba(255, 255, 255, 0.95);
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+        transition: transform 0.4s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .project-card:hover .project-icon {
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    .hover-grow {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-grow:hover {
+        transform: scale(1.03);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* Custom badge & button colors */
+    .bg-purple-subtle {
+        background-color: #f3e8ff;
+    }
+    .text-purple {
+        color: #7c3aed;
+    }
+    .btn-purple {
+        background-color: #7c3aed;
+        border-color: #7c3aed;
+    }
+    .btn-purple:hover {
+        background-color: #6d28d9;
+        border-color: #6d28d9;
+    }
+
+    /* Pulse animation */
+    .animate-pulse {
+        animation: pulse 2.5s infinite;
+    }
+    @@keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.95;
+        }
+    }
+</style>
